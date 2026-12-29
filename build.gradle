@@ -20,6 +20,33 @@ sourceSets.main.resources {
 }
 
 repositories {
+    maven {
+        url = "https://maven.createmod.net"
+    }
+    maven {
+        url = "https://maven.ithundxr.dev/snapshots"
+    }
+    maven {
+        url = "https://maven.michiyo.me/releases/"
+    }
+    maven {
+        url "https://maven.squiddev.cc"
+        content {
+            includeGroup("cc.tweaked")
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                url = "https://maven.ryanhcode.dev/releases"
+                name = "RyanHCode Maven"
+            }
+        }
+        filter {
+            includeGroup("dev.ryanhcode.sable")
+            includeGroup("dev.ryanhcode.sable-companion")
+        }
+    }
 }
 
 base {
@@ -78,6 +105,23 @@ configurations {
 }
 
 dependencies {
+    // Create
+    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    // Ponder
+    implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
+    // Flywheel
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
+    // Registrate
+    implementation("com.tterrag.registrate:Registrate:${registrate_version}")
+    // OC:R
+    compileOnly("li.cil.oc:opencomputers:${oc_version}:api")
+    // CC:Tweaked
+    compileOnly("cc.tweaked:cc-tweaked-${minecraft_version}-forge-api:${cct_version}")
+    runtimeOnly("cc.tweaked:cc-tweaked-${minecraft_version}-forge:${cct_version}")
+    // Sable
+    // runtimeOnly("dev.ryanhcode.sable:sable-common-${minecraft_version}:${sable_version}")
+
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
